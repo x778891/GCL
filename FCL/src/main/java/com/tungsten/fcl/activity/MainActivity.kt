@@ -106,6 +106,8 @@ class MainActivity : FCLActivity() {
 
     /** GCL 1.7.5：返回键「再按一次才退出」的计时与二级页回到来源 tab 的记录 */
     private var lastBackAt = 0L
+    /** GV1.0 开屏 Terminal 自检视图（仅进程内首次进入主界面时显示一次） */
+    private var selfCheckView: View? = null
     private var lastTab = TAB_HOME
 
     private val themeRefreshListener = Runnable {
@@ -287,6 +289,30 @@ class MainActivity : FCLActivity() {
         // GCL 1.7：每次启动检查「永远最新版本存档」；首次启动询问悬浮球
         runCatching { GclLatestSave.checkAndPrompt(this) }
         runCatching { askFloatingBallOnce() }
+        // GV1.0：开屏 Terminal 自检（按真实检查项逐行刷出，点按跳过；未过项点按进文件夹页处理）
+        if (savedInstanceState == null && selfCheckView == null) {
+            val check = com.tungsten.fcl.gclui.GclSelfCheckView(this)
+            check.listener = object : com.tungsten.fcl.gclui.GclSelfCheckView.Listener {
+                override fun onDone() {
+                    val v = selfCheckView ?: return
+                    (v.parent as? android.view.ViewGroup)?.removeView(v)
+                    selfCheckView = null
+                }
+
+                override fun onFix(item: com.tungsten.fcl.gclui.GclCheckItem) {
+                    runCatching { com.tungsten.fcl.gclui.GclRouter.openFolders() }
+                }
+            }
+            selfCheckView = check
+            binding.root.addView(
+                check,
+                android.widget.FrameLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                )
+            )
+            check.start(com.tungsten.fcl.gclui.GclSelfCheckView.collect(this))
+        }
     }
 
     // ---------- 导航 ----------
