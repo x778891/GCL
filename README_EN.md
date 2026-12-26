@@ -18,17 +18,19 @@
 
 ## Current release
 
-The latest stable release is **1.8.1 (18010)**: a maintenance release that keeps the 1.8.0 interface unchanged (mint Liquid Glass, four tabs, push pages and a launch sheet) and fixes the backlog: runtime English string layer, dex compression, targetSdk 35, repository key-file cleanup, unit tests in the release workflow, and China mirror links on the website.
+The latest public beta is **1.8.1 (18010)**: a maintenance release that keeps the 1.8.0 interface unchanged (mint Liquid Glass, four tabs, push pages and a launch sheet) and fixes the backlog: runtime English string layer, dex compression, targetSdk 35, repository key-file cleanup, unit tests in the release workflow, and China mirror links on the website.
 
 | Version | Status | Highlights |
 |---|---|---|
-| 1.8.1 | Latest stable | Maintenance: English string layer for the new UI (312 static strings); compressed dex (APK shrinks from 90.6 MiB to about 78 MiB); targetSdk 35; unused repository key files removed; unit tests run before release builds, fixing direction-control defaults and Windows patch-file line endings; China mirror links on the website |
-| 1.8.0 | Released | New interface (four tabs, push pages, launch sheet); runtime page and safe mode; Electron desktop app (launch engine, external sign-in via authlib-injector, always-latest save migration, patch centre with Ed25519 verification); all legacy FCL pages moved into push pages |
-| 1.7.5 | Released | Back exits on a second press; portrait, cutout and gesture-bar support across all pages; new adaptive icon; leftover old-launcher wording and dead links fixed |
-| 1.7.0 | Released | Unified instance data layer; folder manager (rename tracking, guarded folders); always-latest save migration (backup first); floating ball; settings hub; home card opens the latest save |
-| 1.6.0 | Released | Appearance editor (skin, totem, cape, elytra, shulker box); version aliases and mod project generator; full version list; update check |
-| 1.5.0 | Released | First public release: 7 mod loaders, 6 renderers, Microsoft and offline sign-in, version isolation, resource library, touch controls |
-| 1.0.0 | Released | Brand baseline on FCL 1.3.5.3, application id `com.gcl.launcher` |
+| 1.8.1 | Public beta (latest) | Maintenance: English string layer for the new UI (312 static strings); compressed dex (APK shrinks from 90.6 MiB to about 78 MiB); targetSdk 35; unused repository key files removed; unit tests run before release builds, fixing direction-control defaults and Windows patch-file line endings; China mirror links on the website |
+| 1.8.0 | Public beta (released) | New interface (four tabs, push pages, launch sheet); runtime page and safe mode; Electron desktop app (launch engine, external sign-in via authlib-injector, always-latest save migration, patch centre with Ed25519 verification); all legacy FCL pages moved into push pages |
+| 1.7.5 | Public beta (released) | Back exits on a second press; portrait, cutout and gesture-bar support across all pages; new adaptive icon; leftover old-launcher wording and dead links fixed |
+| 1.7.0 | Public beta (released) | Unified instance data layer; folder manager (rename tracking, guarded folders); always-latest save migration (backup first); floating ball; settings hub; home card opens the latest save |
+| 1.6.0 | Public beta (released) | Appearance editor (skin, totem, cape, elytra, shulker box); version aliases and mod project generator; full version list; update check |
+| 1.5.0 | Public beta (released) | First public release: 7 mod loaders, 6 renderers, Microsoft and offline sign-in, version isolation, resource library, touch controls |
+| 1.0.0 | Beta (released) | Brand baseline on FCL 1.3.5.3, application id `com.gcl.launcher` |
+
+Version stages: v1.0.0–v1.4.0 are **Beta** builds (internal testing); v1.5.0–v1.8.1 are **public beta** builds; the next release, originally planned as v1.9.0, resets its version number to **GV1.0**.
 
 Full history is in [GCL-CHANGELOG.md](GCL-CHANGELOG.md); upstream FCL history stays in [CHANGELOG.md](CHANGELOG.md).
 

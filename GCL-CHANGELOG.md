@@ -1,4 +1,9 @@
-## [1.8.1] - 2026-12-27
+> **版本阶段（2026-12-27 定）**
+> - v1.0.0–v1.4.0：Beta 版（内部测试）
+> - v1.5.0–v1.8.1：公测版
+> - 下一版本原计划 v1.9.0：版本号重置为 **GV1.0**
+
+## [1.8.1] - 2026-12-27 · 公测版
 
 ### 修复与加固
 - 仓库卫生：移除仓库内遗留的 `key-store.jks` 与 `private_key.pepk` 两个未使用的密钥文件，`.gitignore` 增补 `/key-store.jks`、`/private_key.pepk`（发布签名仍只经 CI Secret `GCL_KEYSTORE_BASE64` 注入；仓库内的 `debug-key.jks` 仅为公开调试签名）
@@ -8,7 +13,7 @@
 - 单元测试：新增 `gclui` 词条表回归测试（`GclTextCatalogTest`），安卓发布工作流在出包前先跑 `:FCL:testFordebugUnitTest`
 - 下载加速：官网下载卡新增国内加速入口（第三方 GitHub 代理镜像），README 与官网补充说明
 
-## [1.8.0] - 2026-12-26
+## [1.8.0] - 2026-12-26 · 公测版
 
 ### 新增
 - 安卓端全新界面（薄荷绿 Liquid Glass）：四个标签页（游戏 / 版本 / 站点 / 我的）、推入页与底部启动面板；旧 FCL 页面全部迁入推入页
@@ -19,7 +24,7 @@
 - 版本实例统一数据层（`instances.json`）、文件夹管理、悬浮球（存档状态 / 区块小地图 / 内存）、设置主页、主页卡片直开最近存档
 - Windows MSI / 便携 zip 与 macOS DMG（未签名，右键打开）；GCL Lite 32 位包
 
-## [1.7.5] - 2026-12-25
+## [1.7.5] - 2026-12-25 · 公测版
 
 ### 修复
 - 链接：Horizon 卡片失效抖音短链改回官方站点 playhorizon.dev；Quilt 仓库地址补尾部斜杠；停用读取 FCL 官方 version_map 的旧更新检查（会把用户引去装 FCL），手动检查更新改走 GCL 自己的 GitHub Releases；新增 `_tools/check_links.py` 发布前链接自检
@@ -29,7 +34,7 @@
 - FCL 文案残留：全部语言 strings 与 legal 共 14 个语言清理 132 处 FCL→GCL；关于页关于文案重写为正式 GCL 介绍，GPL 上游署名保留在关于页与许可页；about_developer 改为 GCL Team
 - 按键：返回键改为主页 2 秒内再按一次退出（首次按提示），二级页返回到进入前的标签；标签栏 / 分段控件边缘 18dp 内可命中；软键盘 adjustResize＋搜索框回车收起键盘；按住返回键连发只算一次
 
-## [1.7.0] - 2026-12-25
+## [1.7.0] - 2026-12-25 · 公测版
 
 ### 新增
 - 版本实例统一数据层（instances.json）：别名、加载器、最近游玩；兼容 1.6 version-alias.json
@@ -43,7 +48,7 @@
 
 本文件记录 GCL 自身的变更；上游 Fold Craft Launcher 的历史更新记录保留在 [CHANGELOG.md](CHANGELOG.md)。
 
-## [1.6.0] - 2026-12-25
+## [1.6.0] - 2026-12-25 · 公测版
 
 - **外观与贴图（Android＋桌面端入口）**：新增「外观与贴图」页，支持皮肤 / 图腾 / 披风 / 鞘翅 / 潜影盒五类本地贴图库，内置 16×16 像素画板自绘、SAF 导入图片，图腾/鞘翅/潜影盒可生成 `GCL-Look.zip` 资源包
 - **版本与模组**：本地版本可设显示别名（原名保留）、一键设为当前版本；自动识别 Forge / Fabric / Quilt / NeoForge；内置模组工程生成器（名称、版本号、介绍自定义，已有工程覆盖）
@@ -52,7 +57,7 @@
 - **桌面端工具页**：更新检查、全版本列表、版本别名、模组工程文本生成
 - **修复**：主界面页面适配器数量改为实际页面数（与新增页面一致）
 
-## [1.4.0] - 2026-12-20
+## [1.4.0] - 2026-12-20 · Beta 版
 
 - **修复账号页崩溃**：账号页不再把 `LinearLayout` 强转为 `LinearLayoutCompat`，并加入样式容错与图标 tint 类型判断
 - **竖屏与横屏自适应**：启动页、运行环境页、主界面、补丁中心、Web 页、崩溃页、文件浏览器支持 `sensor` 旋转；游戏内保持横屏
@@ -62,7 +67,7 @@
 - **Desktop MSI 实测构建**：GitHub Actions `GCL Desktop MSI` 成功产出 `GCL-Desktop-1.3.0-x64.msi`（2,809,856 字节）与 `SHA256SUMS-desktop.txt`
 - 版本号：versionCode 14000 / versionName 1.4.0；官网中文与英文全站切换 1.4.0 下载链接与 SHA-256（官方 APK 93,920,157 字节，`ebc615e5d15f1ae5e8303c73dceee605eaf266ae68ecd025ee0b5101c526b5db`）
 
-## [1.3.0] - 2026-12-20
+## [1.3.0] - 2026-12-20 · Beta 版
 
 - **界面重写（iOS 26 深色玻璃，V6 概念稿）**：启动页、运行环境页、主界面、版本列表、设置页四 tab、JVM 崩溃页统一为石墨黑底 + 蓝色渐变主卡 + 底部悬浮胶囊四 tab；使用 FCL 自研 view 体系与自绘 `GclBackgroundView` / `GclTabBar` / `GclSegmentedView`，不引入 Compose
 - **补丁中心**：`patches/patch.json` 采用 Ed25519 签名清单（`jvm-ipv4-prefer`、`zh-strings-overlay`），客户端内置公钥验签，逐文件校验 SHA-256 与大小；暂存 → 备份 → 原子替换 → 复核，失败自动回滚；设置页新增「补丁中心」入口；安全模式启用时自动禁用补丁注入（JVM 参数不追加）
@@ -70,7 +75,7 @@
 - **GCL Desktop MSI**：新增 `.github/workflows/gcl-desktop-msi.yml`，在 windows-latest 上构建 Tauri 2 MSI 并随 Release 发布；Desktop 版本升至 1.3.0
 - 版本号：versionCode 13000 / versionName 1.3.0；官网中文与英文全站切换 1.3.0 下载链接与 SHA-256；`patches.html` / `en/patches.html` 实时读取 `patches/patch.json`
 
-## [1.0.0] - 2026-12-19
+## [1.0.0] - 2026-12-19 · Beta 版
 
 基于 Fold Craft Launcher 1.3.5.3 的品牌基线（arm64-v8a，minSdk 28，targetSdk 34，约 172 MB / 180,427,098 字节，v3 签名）。
 
