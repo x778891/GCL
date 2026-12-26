@@ -175,9 +175,12 @@ object CcDirection {
             sizeDp = 200.0
         }
 
-        // FCL 的 deadZone/lockThreshold 为百分比 ×100 存储（0–90 / 0–100），ZL 为 0–1 比例
-        val deadZoneRatio = CcUtils.clampRange(event.opt("deadZone"), 0.0, 90.0, 0.0) / 100.0
+        // FCL 的 deadZone/lockThreshold 为百分比 ×100 存储（0–90 / 0–100），ZL 为 0–1 比例。
+        // 1.8.1 修：字段缺省时按 Go/cc.py 基准取 deadZoneRatio=0.5、canLock=true（与 output_go.json 金样一致；
+        // 显式写出的 0/false 仍按原值转换）。
+        val deadZoneRatio = CcUtils.clampRange(event.opt("deadZone"), 0.0, 90.0, 50.0) / 100.0
         val lockThreshold = CcUtils.clampRange(event.opt("lockThreshold"), 0.0, 100.0, 30.0) / 100.0
+        val canLock = if (event.opt("canLock") == null) true else CcUtils.pyTruthy(event.opt("canLock"))
 
         val joystickObj = CcJson.obj(
             "uuid" to CcJson.str(ctx.shortId() + ctx.shortId().take(6)),
@@ -192,7 +195,7 @@ object CcDirection {
             "joystickStyleId" to CcJson.str(joystickStyleUuid),
             "deadZoneRatio" to CcJson.pyNum(deadZoneRatio),
             "lockThreshold" to CcJson.pyNum(lockThreshold),
-            "canLock" to CcJson.bool(CcUtils.pyTruthy(event.opt("canLock"))),
+            "canLock" to CcJson.bool(canLock),
             "triggerMode" to CcJson.str("drag"),
             "directionEvents" to CcJson.obj(
                 "north" to arrOfEvents(up),
