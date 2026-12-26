@@ -1,5 +1,6 @@
 package com.tungsten.fcl.gclui
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Color
 import android.util.AttributeSet
@@ -43,6 +44,11 @@ class GclTabBar @JvmOverloads constructor(
     private var pill: View? = null
     private var track: FrameLayout? = null
     private var minimized = false
+
+    /** v1.9-ios27 弹簧标签丸：胶囊左缘当前像素位置、目标位置（NaN=未定）与动画句柄 */
+    private var pillPos = -1f
+    private var pillTarget = Float.NaN
+    private var pillAnim: ValueAnimator? = null
 
     init {
         GclGlass.attach(this, 31f)
@@ -135,10 +141,43 @@ class GclTabBar @JvmOverloads constructor(
         p.visibility = View.VISIBLE
         val w = track!!.width / 4f
         val m = dpi(context, 4f).toFloat()
+        val targetW = (w - m * 2).toInt().coerceAtLeast(0)
+        val targetLeft = w * selected + m
         val lp = p.layoutParams as FrameLayout.LayoutParams
-        lp.width = (w - m * 2).toInt().coerceAtLeast(0)
-        lp.leftMargin = (w * selected + m).toInt()
-        p.layoutParams = lp
+        if (lp.width != targetW) {
+            lp.width = targetW
+            p.layoutParams = lp
+        }
+        // 正在朝同一目标做弹簧运动时，布局回调不再重启动画
+        if (pillAnim?.isRunning == true && Math.abs(pillTarget - targetLeft) < 0.5f) return
+        if (GclMotion.reduceMotion(context) || pillPos < 0f || Math.abs(pillPos - targetLeft) < 0.5f) {
+            pillAnim?.cancel()
+            pillAnim = null
+            pillPos = targetLeft
+            pillTarget = targetLeft
+            if (lp.leftMargin != targetLeft.toInt()) {
+                lp.leftMargin = targetLeft.toInt()
+                p.layoutParams = lp
+            }
+            return
+        }
+        // 弹簧标签丸（k=300 / c=26）：带行进方向初速度滑过去，可被下一次切换打断
+        pillAnim?.cancel()
+        pillTarget = targetLeft
+        val dir = if (targetLeft > pillPos) 1f else -1f
+        pillAnim = GclMotion.springTo(
+            pillPos, targetLeft, dir * dpi(context, 520f).toFloat(),
+            GclTerminal.SPRING_STIFFNESS, GclTerminal.SPRING_DAMPING,
+            onUpdate = { x ->
+                pillPos = x
+                val l = p.layoutParams as FrameLayout.LayoutParams
+                if (l.leftMargin != x.toInt()) {
+                    l.leftMargin = x.toInt()
+                    p.layoutParams = l
+                }
+            },
+            onEnd = { pillPos = targetLeft }
+        )
     }
 
     fun setMinimized(min: Boolean) {

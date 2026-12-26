@@ -99,4 +99,69 @@ object GclMotion {
         else String.format(java.util.Locale.US, "%.${decimals}f", value)
 
     fun decelerate(): PathInterpolator = PathInterpolator(0.22f, 0.82f, 0.28f, 1f)
+
+    /**
+     * 物理弹簧（质量 1，x'' = -k(x-to) - c*x'），v1.9-ios27 概念稿标签丸默认 k=300 / c=26。
+     * 支持带初速度滑入、可随时被下一次 [springTo] 打断；每帧内按 1/240 秒定步长积分，帧率不影响手感。
+     * 到位判据：|x-to| < 0.5px 且 |v| < 5px/s。
+     */
+    fun springTo(
+        from: Float,
+        to: Float,
+        velocity0: Float = 0f,
+        stiffness: Float = 300f,
+        damping: Float = 26f,
+        onUpdate: (Float) -> Unit,
+        onEnd: (() -> Unit)? = null
+    ): ValueAnimator {
+        val anim = ValueAnimator.ofFloat(0f, 1f)
+        anim.duration = 1400L
+        anim.interpolator = android.view.animation.LinearInterpolator()
+        var x = from
+        var v = velocity0
+        var lastT = 0L
+        var done = false
+        anim.addUpdateListener { a ->
+            if (done) return@addUpdateListener
+            val t = android.view.animation.AnimationUtils.currentAnimationTimeMillis()
+            if (lastT == 0L) {
+                lastT = t
+                return@addUpdateListener
+            }
+            var dt = (t - lastT) / 1000f
+            lastT = t
+            if (dt > 0.05f) dt = 0.05f
+            val h = 1f / 240f
+            var remain = dt
+            while (remain > 0f) {
+                val step = if (remain > h) h else remain
+                val acc = -stiffness * (x - to) - damping * v
+                v += acc * step
+                x += v * step
+                remain -= step
+            }
+            if (Math.abs(x - to) < 0.5f && Math.abs(v) < 5f) {
+                done = true
+                onUpdate(to)
+                if (a.isRunning) a.cancel()
+                return@addUpdateListener
+            }
+            onUpdate(x)
+        }
+        var cancelled = false
+        anim.addListener(object : android.animation.AnimatorListenerAdapter() {
+            override fun onAnimationCancel(animation: android.animation.Animator) {
+                cancelled = true
+            }
+
+            override fun onAnimationEnd(animation: android.animation.Animator) {
+                // 被打断（cancel）时不回弹到旧目标，位置留在当前帧，由下一次 springTo 接着算
+                if (cancelled) return
+                if (!done) onUpdate(to)
+                onEnd?.invoke()
+            }
+        })
+        anim.start()
+        return anim
+    }
 }
