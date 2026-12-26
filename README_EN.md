@@ -18,11 +18,12 @@
 
 ## Current release
 
-The latest stable release is **1.8.0 (18000)**: a brand-new Android interface (mint Liquid Glass, four tabs, push pages and a launch sheet), a runtime page and safe mode; the desktop app is now rebuilt on Electron 33 (Game / Versions / Sites / Me tabs).
+The latest stable release is **1.8.1 (18010)**: a maintenance release that keeps the 1.8.0 interface unchanged (mint Liquid Glass, four tabs, push pages and a launch sheet) and fixes the backlog: runtime English string layer, dex compression, targetSdk 35, repository key-file cleanup, unit tests in the release workflow, and China mirror links on the website.
 
 | Version | Status | Highlights |
 |---|---|---|
-| 1.8.0 | Latest stable | New interface (four tabs, push pages, launch sheet); runtime page and safe mode; Electron desktop app (launch engine, external sign-in via authlib-injector, always-latest save migration, patch centre with Ed25519 verification); all legacy FCL pages moved into push pages |
+| 1.8.1 | Latest stable | Maintenance: English string layer for the new UI (312 static strings); compressed dex (APK shrinks from 90.6 MiB to about 78 MiB); targetSdk 35; unused repository key files removed; unit tests run before release builds, fixing direction-control defaults and Windows patch-file line endings; China mirror links on the website |
+| 1.8.0 | Released | New interface (four tabs, push pages, launch sheet); runtime page and safe mode; Electron desktop app (launch engine, external sign-in via authlib-injector, always-latest save migration, patch centre with Ed25519 verification); all legacy FCL pages moved into push pages |
 | 1.7.5 | Released | Back exits on a second press; portrait, cutout and gesture-bar support across all pages; new adaptive icon; leftover old-launcher wording and dead links fixed |
 | 1.7.0 | Released | Unified instance data layer; folder manager (rename tracking, guarded folders); always-latest save migration (backup first); floating ball; settings hub; home card opens the latest save |
 | 1.6.0 | Released | Appearance editor (skin, totem, cape, elytra, shulker box); version aliases and mod project generator; full version list; update check |
@@ -39,10 +40,10 @@ Full history is in [GCL-CHANGELOG.md](GCL-CHANGELOG.md); upstream FCL history st
 
 | Platform | File | Notes |
 |---|---|---|
-| Android 9+ (64-bit) | `GCL-1.8.0-arm64-v8a.apk` | Standard download, about 90.6 MiB |
-| Android 9+ (32-bit) | `GCL-Lite-1.8.0-armeabi-v7a.apk` | GCL Lite for older 32-bit devices, about 86.9 MiB |
-| Windows 10 / 11 x64 | `GCL-Desktop-1.8.0-x64.msi` | Electron 33 desktop app, about 87.8 MiB; portable build: `GCL-Desktop-1.8.0-x64-portable.zip` |
-| macOS 11+ (Apple silicon) | `GCL-Desktop-1.8.0-arm64.dmg` | Unsigned; right-click and choose Open on first launch |
+| Android 9+ (64-bit) | `GCL-1.8.1-arm64-v8a.apk` | Standard download, about 78.0 MiB |
+| Android 9+ (32-bit) | `GCL-Lite-1.8.1-armeabi-v7a.apk` | GCL Lite for older 32-bit devices, about 74.3 MiB |
+| Windows 10 / 11 x64 | `GCL-Desktop-1.8.1-x64.msi` | Electron 33 desktop app, about 87.8 MiB; portable build: `GCL-Desktop-1.8.1-x64-portable.zip` |
+| macOS 11+ (Apple silicon) | `GCL-Desktop-1.8.1-arm64.dmg` | Unsigned; right-click and choose Open on first launch; about 93.7 MiB |
 
 Each Release includes `SHA256SUMS.txt` (plus `SHA256SUMS-desktop.txt`, `-lite.txt`, `-macos.txt`, `-portable.txt`). Verify with `sha256sum <file>` on Linux / macOS or `certutil -hashfile <file> SHA256` on Windows. Trust only checksums published in GitHub Releases and on the website.
 

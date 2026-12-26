@@ -18,11 +18,12 @@
 
 ## 当前版本
 
-最新正式版 **1.8.0（18000）**：Android 端全新界面（薄荷绿 Liquid Glass，四个标签页＋推入页＋启动面板）、运行环境页与安全模式；桌面端改为 Electron 33 重构版（游戏／版本／站点／我的）。
+最新正式版 **1.8.1（18010）**：修复版，界面样式维持 1.8.0 不变（薄荷绿 Liquid Glass，四个标签页＋推入页＋启动面板）；修完旧账：新界面英文词条层、dex 压缩瘦身、targetSdk 35、移除仓库遗留密钥、单测进发布流、官网新增国内镜像入口。
 
 | 版本 | 状态 | 内容 |
 |---|---|---|
-| 1.8.0 | 最新正式版 | 全新界面（四个标签页、推入页、启动面板）；运行环境页与安全模式；桌面端 Electron 重构（启动引擎、外置登录 authlib-injector、永远最新版本存档迁移、补丁中心 Ed25519 验签）；旧 FCL 页全部迁入推入页 |
+| 1.8.1 | 最新正式版 | 修复版：新界面英文词条层（312 条静态词条）；dex 压缩瘦身（安装包从 90.6 MiB 降到约 78 MiB）；targetSdk 35；移除仓库遗留的未使用密钥；单测进发布流，修方向控件缺省值与 Windows 补丁文件换行符两处问题；官网新增国内镜像入口 |
+| 1.8.0 | 已发布 | 全新界面（四个标签页、推入页、启动面板）；运行环境页与安全模式；桌面端 Electron 重构（启动引擎、外置登录 authlib-injector、永远最新版本存档迁移、补丁中心 Ed25519 验签）；旧 FCL 页全部迁入推入页 |
 | 1.7.5 | 已发布 | 返回键改为再按一次退出；全部页面适配竖屏、挖孔与手势条；新品牌图标；清理界面旧名与失效链接 |
 | 1.7.0 | 已发布 | 统一版本数据层；文件夹管理（改名记原名、勿动二次确认）；永远最新版本存档（备份后迁移）；悬浮球；设置主页；主页卡片直开最近存档 |
 | 1.6.0 | 已发布 | 外观与贴图（皮肤、图腾、披风、鞘翅、潜影盒）；版本别名与模组工程生成；全版本列表；更新检查 |
@@ -36,13 +37,14 @@
 - GitHub Releases：<https://github.com/GCLTeam/GCL-MC/releases>
 - 官网：<https://gclteam.github.io/GCL-MC/>（下载按钮直达对应 Release 附件）
 - QQ 频道：**GCLCRAFT2026**（同步最新版安装包，问题反馈也在这里）
+- 国内加速：官网下载卡与弹窗提供第三方 GitHub 代理镜像入口（如 `ghproxy.net`、`gh-proxy.com` 前缀拼接 Release 直链）。镜像为非官方通道，可达性随时间变化，下载后请以 `SHA256SUMS.txt` 核对为准。
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| Android 9+（64 位） | `GCL-1.8.0-arm64-v8a.apk` | 普通下载，约 90.6 MiB |
-| Android 9+（32 位） | `GCL-Lite-1.8.0-armeabi-v7a.apk` | GCL Lite，32 位旧机型专用，约 86.9 MiB |
-| Windows 10 / 11 x64 | `GCL-Desktop-1.8.0-x64.msi` | Electron 33 桌面端，约 87.8 MiB；另有 `GCL-Desktop-1.8.0-x64-portable.zip` 便携版 |
-| macOS 11+（Apple 芯片） | `GCL-Desktop-1.8.0-arm64.dmg` | 未签名，首次打开请右键「打开」 |
+| Android 9+（64 位） | `GCL-1.8.1-arm64-v8a.apk` | 普通下载，约 78.0 MiB |
+| Android 9+（32 位） | `GCL-Lite-1.8.1-armeabi-v7a.apk` | GCL Lite，32 位旧机型专用，约 74.3 MiB |
+| Windows 10 / 11 x64 | `GCL-Desktop-1.8.1-x64.msi` | Electron 33 桌面端，约 87.8 MiB；另有 `GCL-Desktop-1.8.1-x64-portable.zip` 便携版 |
+| macOS 11+（Apple 芯片） | `GCL-Desktop-1.8.1-arm64.dmg` | 未签名，首次打开请右键「打开」，约 93.7 MiB |
 
 每个 Release 附 `SHA256SUMS.txt`（桌面、Lite、macOS、便携版另有各自的 `SHA256SUMS-*.txt`）。校验命令：Linux / macOS 用 `sha256sum <文件>`，Windows 用 `certutil -hashfile <文件> SHA256`。安装包请以 GitHub Releases 与官网公布的 SHA-256 为准。
 
